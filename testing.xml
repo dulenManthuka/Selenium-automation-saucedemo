@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="SauceDemo Suite" verbose="1" parallel="tests" thread-count="3">
+    <!-- pass browser from Maven: -DBROWSER=chrome|edge|firefox -->
+    <parameter name="browser" value="${BROWSER}"/>
+    <parameter name="headless" value="${HEADLESS}"/>
+    <listeners>
+        <listener class-name="com.dulen.automation.tests.TestListener"/>
+    </listeners>
+
+    <test name="Login &amp; Negative">
+        <classes>
+            <class name="com.dulen.automation.tests.LoginTests"/>
+        </classes>
+    </test>
+
+    <test name="Cart &amp; Checkout">
+        <classes>
+            <class name="com.dulen.automation.tests.CartAndCheckoutTests"/>
+        </classes>
+    </test>
+
+    <test name="Sorting">
+        <classes>
+            <class name="com.dulen.automation.tests.SortingTests"/>
+        </classes>
+    </test>
+</suite>
